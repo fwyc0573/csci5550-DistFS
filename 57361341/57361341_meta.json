@@ -1,0 +1,218 @@
+{
+  "table_of_contents": [
+    {
+      "title": "CSCI5550 (Fall 2025)",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          240.0290069580078,
+          111.698974609375
+        ],
+        [
+          371.97100830078125,
+          111.698974609375
+        ],
+        [
+          371.97100830078125,
+          126.045166015625
+        ],
+        [
+          240.0290069580078,
+          126.045166015625
+        ]
+      ]
+    },
+    {
+      "title": "Programming Project: Distributed File System using FUSE",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          154.1953125,
+          143.8450927734375
+        ],
+        [
+          457.8046875,
+          143.8450927734375
+        ],
+        [
+          457.8046875,
+          155.80029296875
+        ],
+        [
+          154.1953125,
+          155.80029296875
+        ]
+      ]
+    },
+    {
+      "title": "1 Introduction",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          71.71875,
+          210.68695068359375
+        ],
+        [
+          171.37612915039062,
+          210.68695068359375
+        ],
+        [
+          171.37612915039062,
+          225.03314208984375
+        ],
+        [
+          71.71875,
+          225.03314208984375
+        ]
+      ]
+    },
+    {
+      "title": "2 Marking Scheme",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          71.419921875,
+          255.90411376953125
+        ],
+        [
+          198.31829833984375,
+          255.90411376953125
+        ],
+        [
+          198.31829833984375,
+          270.25030517578125
+        ],
+        [
+          71.419921875,
+          270.25030517578125
+        ]
+      ]
+    },
+    {
+      "title": "3 Deliverables",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          71.12109375,
+          649.4081268310547
+        ],
+        [
+          168.93727111816406,
+          649.4081268310547
+        ],
+        [
+          168.93727111816406,
+          663.7543182373047
+        ],
+        [
+          71.12109375,
+          663.7543182373047
+        ]
+      ]
+    }
+  ],
+  "page_stats": [
+    {
+      "page_id": 0,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          106
+        ],
+        [
+          "Line",
+          27
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "ListItem",
+          2
+        ],
+        [
+          "Picture",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "PictureGroup",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 1,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          79
+        ],
+        [
+          "Line",
+          35
+        ],
+        [
+          "ListItem",
+          12
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          2
+        ],
+        [
+          "PageFooter",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    }
+  ],
+  "debug_data_path": "debug_data/57361341"
+}

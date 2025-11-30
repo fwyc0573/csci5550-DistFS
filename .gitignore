@@ -1,0 +1,99 @@
+# LaTeX编译生成的临时和输出文件
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.fls
+*.synctex.gz
+# latex_output/*.pdf
+latex_output/*.log
+
+# 操作系统和编辑器相关的配置文件
+.DS_Store
+*~
+*.swp
+.vscode/
+.idea/
+
+# Python 虚拟环境和缓存文件
+__pycache__/
+*.pyc
+venv/
+env/
+.env
+
+
+tests/
+# 原始论文和示例中的PDF文件
+# 如果您不想在git中跟踪这些PDF文件，请取消下面两行的注释
+examples/*.pdf
+raw_papers/*.pdf
+
+# C/C++ 编译生成的文件
+*.o
+*.obj
+*.so
+*.a
+*.lib
+*.dll
+*.dylib
+*.exe
+*.out
+
+# CMake 构建文件
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+install_manifest.txt
+*.cmake
+
+# 构建目录
+build/
+Build/
+bin/
+Bin/
+lib/
+Lib/
+dist/
+release/
+Release/
+Debug/
+
+# Visual Studio
+.vs/
+*.vcxproj.user
+*.vcxproj.filters
+*.sln
+x64/
+x86/
+*.pdb
+
+# IDE 和编辑器
+*.code-workspace
+*.depend
+*.layout
+
+# 临时和备份文件
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# 操作系统特定文件
+Thumbs.db
+.AppleDouble
+.LSOverride
+
+# Doxygen 生成的文档
+doc/html/
+doc/latex/
+
+# 依赖和库文件（如果需要）
+# third_party/
+# dependencies/
+
+# DistFS 测试目录
+DistFS/test/
+
