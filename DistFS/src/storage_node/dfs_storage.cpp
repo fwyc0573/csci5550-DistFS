@@ -60,18 +60,30 @@ static void handle_fetch(int cli_fd, char *buf, int rx_len)
     slog("[FETCH] file=" + fpath + " off=" + to_string(off) + " req_sz=" + to_string(chunk_sz));
 
     /* Calculate expected chunk offsets directly instead of scanning directory
-     * Each chunk file stores 2048 bytes (CHUNK_SIZE_PER_NODE = 4096 / 2)
+     * Each chunk file stores NODE_CHUNK_SIZE bytes (64KB with big_writes optimization)
      * Chunk files are named: filename_offset where offset is the original file offset
-     * For node i, chunks are at offsets: 0, 4096, 8192, ... (step = 4096)
+     * For node i, chunks are at offsets: 0, FUSE_WRITE_SIZE, 2*FUSE_WRITE_SIZE, ...
+     *
+     * Note: chunk_sz from client is the total requested size (e.g., 128KB)
+     * Each node stores chunk_sz/DATA_NODES bytes per offset (e.g., 64KB)
+     * We need to find enough chunks to satisfy chunk_sz/DATA_NODES bytes
      */
-    const long WRITE_CHUNK = 4096; /* Original write size */
-    const long NODE_CHUNK = 2048;  /* Bytes per node per write */
+    const long WRITE_CHUNK = FUSE_WRITE_SIZE; /* 128KB with big_writes enabled */
+    const long NODE_CHUNK = NODE_CHUNK_SIZE;  /* 64KB per node per write */
 
-    /* Find chunks in range [off, off+chunk_sz) by direct calculation */
+    /* Calculate how many bytes this node should return */
+    /* chunk_sz is the total request size, each node stores half */
+    long node_req_size = (chunk_sz + DATA_NODES - 1) / DATA_NODES;
+
+    /* Find chunks in range [off, off+node_req_size*DATA_NODES) by direct calculation
+     * We need to find chunks that cover the requested range for this node
+     */
     vector<pair<long, string>> chunks;
     long start_chunk = (off / WRITE_CHUNK) * WRITE_CHUNK;
 
-    for (long chunk_off = start_chunk; chunk_off < off + chunk_sz; chunk_off += WRITE_CHUNK)
+    /* Calculate how many FUSE write operations we need to cover */
+    long end_off = off + chunk_sz; /* Use original request size for range calculation */
+    for (long chunk_off = start_chunk; chunk_off < end_off; chunk_off += WRITE_CHUNK)
     {
         string fname = fpath + "_" + to_string(chunk_off);
         string data_path = "./data/" + fname;
@@ -262,34 +274,132 @@ int main(int argc, char *argv[])
         /* Handle requests from this client */
         while (true)
         {
-            memset(buf, 0, NET_BUF_CAP);
-            int rx = read(cli_fd, buf, NET_BUF_CAP);
-
-            if (rx < 0)
-            {
-                if (errno == EAGAIN || errno == EWOULDBLOCK)
-                    continue;
-                slog("[ERR] read error: " + string(strerror(errno)));
-                break;
-            }
-            if (rx == 0)
-            {
-                slog("[CONN] Client disconnected");
-                break;
-            }
-
+            /* First read the command header to determine packet size */
             int cmd;
-            memcpy(&cmd, buf, sizeof(int));
-
-            switch (cmd)
+            ssize_t header_rx = read(cli_fd, &cmd, sizeof(int));
+            if (header_rx <= 0)
             {
-            case CMD_FETCH:
-                handle_fetch(cli_fd, buf, rx);
+                if (header_rx < 0 && (errno == EAGAIN || errno == EWOULDBLOCK))
+                    continue;
+                if (header_rx == 0)
+                    slog("[CONN] Client disconnected");
+                else
+                    slog("[ERR] read error: " + string(strerror(errno)));
                 break;
-            case CMD_STORE:
-                handle_store(cli_fd, buf, rx);
-                break;
-            default:
+            }
+
+            memset(buf, 0, NET_BUF_CAP);
+            memcpy(buf, &cmd, sizeof(int));
+
+            if (cmd == CMD_STORE)
+            {
+                /* STORE packet format: cmd(4) | path_len(4) | path | off(8) | chunk_sz(8) | data
+                 * We need to read the header first to know the total packet size
+                 */
+
+                /* Read path_len */
+                int path_len;
+                ssize_t rx = read(cli_fd, &path_len, sizeof(int));
+                if (rx != sizeof(int))
+                {
+                    slog("[ERR] Failed to read path_len");
+                    break;
+                }
+                memcpy(buf + sizeof(int), &path_len, sizeof(int));
+
+                /* Read path */
+                int total_read = 0;
+                while (total_read < path_len)
+                {
+                    rx = read(cli_fd, buf + 2 * sizeof(int) + total_read, path_len - total_read);
+                    if (rx <= 0)
+                        break;
+                    total_read += rx;
+                }
+                if (total_read != path_len)
+                {
+                    slog("[ERR] Failed to read path");
+                    break;
+                }
+
+                /* Read offset and chunk_sz */
+                long off, chunk_sz;
+                rx = read(cli_fd, &off, sizeof(long));
+                if (rx != sizeof(long))
+                {
+                    slog("[ERR] Failed to read offset");
+                    break;
+                }
+                memcpy(buf + 2 * sizeof(int) + path_len, &off, sizeof(long));
+
+                rx = read(cli_fd, &chunk_sz, sizeof(long));
+                if (rx != sizeof(long))
+                {
+                    slog("[ERR] Failed to read chunk_sz");
+                    break;
+                }
+                memcpy(buf + 2 * sizeof(int) + path_len + sizeof(long), &chunk_sz, sizeof(long));
+
+                /* Read data chunk - may require multiple reads */
+                int data_offset = 2 * sizeof(int) + path_len + 2 * sizeof(long);
+                total_read = 0;
+                while (total_read < chunk_sz)
+                {
+                    rx = read(cli_fd, buf + data_offset + total_read, chunk_sz - total_read);
+                    if (rx <= 0)
+                        break;
+                    total_read += rx;
+                }
+                if (total_read != chunk_sz)
+                {
+                    slog("[ERR] Incomplete data read: " + to_string(total_read) + "/" + to_string(chunk_sz));
+                    break;
+                }
+
+                handle_store(cli_fd, buf, data_offset + chunk_sz);
+            }
+            else if (cmd == CMD_FETCH)
+            {
+                /* FETCH packet format: cmd(4) | off(8) | req_sz(8) | path_len(4) | path
+                 * Total header size is fixed once we know path_len
+                 */
+                int remaining = sizeof(long) * 2 + sizeof(int); /* off + req_sz + path_len */
+                int total_read = 0;
+                while (total_read < remaining)
+                {
+                    ssize_t rx = read(cli_fd, buf + sizeof(int) + total_read, remaining - total_read);
+                    if (rx <= 0)
+                        break;
+                    total_read += rx;
+                }
+                if (total_read != remaining)
+                {
+                    slog("[ERR] Failed to read FETCH header");
+                    break;
+                }
+
+                int path_len;
+                memcpy(&path_len, buf + sizeof(int) + 2 * sizeof(long), sizeof(int));
+
+                /* Read path */
+                total_read = 0;
+                while (total_read < path_len)
+                {
+                    ssize_t rx = read(cli_fd, buf + 2 * sizeof(int) + 2 * sizeof(long) + total_read, path_len - total_read);
+                    if (rx <= 0)
+                        break;
+                    total_read += rx;
+                }
+                if (total_read != path_len)
+                {
+                    slog("[ERR] Failed to read path");
+                    break;
+                }
+
+                handle_fetch(cli_fd, buf, 2 * sizeof(int) + 2 * sizeof(long) + path_len);
+            }
+            else
+            {
                 slog("[ERR] Unknown cmd: " + to_string(cmd));
             }
         }

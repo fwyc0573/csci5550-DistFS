@@ -26,6 +26,7 @@ cd ~/distfs/node2
 
 
 cd /home/csci5550/Desktop/csci5550-DistFS/DistFS/test
+fusermount -uz mountdir 2>/dev/null || echo "No existing mount"
 rm -rf mountdir rootdir
 mkdir -p mountdir rootdir
 ../release/distfs-fuse rootdir/ mountdir/
@@ -34,7 +35,7 @@ mkdir -p mountdir rootdir
 cd /home/csci5550/Desktop/csci5550-DistFS/DistFS
 
 # All basic tests (1-6)
-./scripts/run_tests.sh all
+time ./scripts/run_tests.sh all
 
 # Individual tests
 time ./scripts/run_tests.sh 1      # Write 10×4 MiB

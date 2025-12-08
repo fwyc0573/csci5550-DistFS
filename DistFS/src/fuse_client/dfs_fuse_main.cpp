@@ -337,14 +337,19 @@ static int remote_fetch(uint64_t fh, const char *path, char *buf, size_t size, o
     /* Combine data chunks into result buffer
      * Data is stored in interleaved fashion:
      * - Each write of W bytes creates W/DATA_NODES bytes per node
-     * - Writes are typically 4096 bytes, so each node stores 2048 bytes per write
+     * - With big_writes, FUSE passes FUSE_WRITE_SIZE (128KB) per write
+     * - Each node stores NODE_CHUNK_SIZE (64KB) per write
      * - We need to interleave the chunks from each node
+     *
+     * IMPORTANT: The storage node returns data starting from the chunk boundary,
+     * not from the requested offset. We need to calculate the offset within the
+     * chunk and skip that many bytes when copying to the output buffer.
      */
     if (max_chunk > 0)
     {
-        /* Determine the write chunk size (typically 2048 bytes per node per write) */
+        /* Determine the write chunk size per node (NODE_CHUNK_SIZE with big_writes) */
         /* This is the granularity at which data was written to each node */
-        size_t write_chunk = 2048; /* Default write chunk size per node */
+        size_t write_chunk = NODE_CHUNK_SIZE; /* 64KB per node with big_writes optimization */
         size_t num_chunks = max_chunk / write_chunk;
         if (num_chunks == 0)
             num_chunks = 1;
@@ -367,7 +372,27 @@ static int remote_fetch(uint64_t fh, const char *path, char *buf, size_t size, o
                 }
             }
         }
-        memcpy(buf, combined, size);
+
+        /* Calculate offset within the retrieved data
+         * Storage returns data starting from chunk boundary (aligned to FUSE_WRITE_SIZE)
+         * We need to skip to the actual requested offset within that data
+         */
+        size_t chunk_boundary = (off / FUSE_WRITE_SIZE) * FUSE_WRITE_SIZE;
+        size_t offset_in_chunk = off - chunk_boundary;
+
+        dfs_log("remote_fetch: off=%ld chunk_boundary=%zu offset_in_chunk=%zu out_pos=%zu\n",
+                off, chunk_boundary, offset_in_chunk, out_pos);
+
+        /* Copy from the correct offset within combined data */
+        if (offset_in_chunk + size <= out_pos)
+        {
+            memcpy(buf, combined + offset_in_chunk, size);
+        }
+        else if (offset_in_chunk < out_pos)
+        {
+            /* Partial data available */
+            memcpy(buf, combined + offset_in_chunk, out_pos - offset_in_chunk);
+        }
         delete[] combined;
     }
 
@@ -741,6 +766,21 @@ static int dfs_fsyncdir(const char *path, int dsync, struct fuse_file_info *fi)
 static void *dfs_init(struct fuse_conn_info *conn)
 {
     dfs_log("\ndfs_init()\n");
+
+    /* Enable big_writes capability for better performance
+     * This allows FUSE to pass larger write buffers (up to max_write)
+     * Without this, writes are limited to 4KB regardless of -o max_write
+     */
+    if (conn->capable & FUSE_CAP_BIG_WRITES)
+    {
+        conn->want |= FUSE_CAP_BIG_WRITES;
+        dfs_log("Enabled FUSE_CAP_BIG_WRITES\n");
+    }
+
+    /* Set max_write to match our FUSE_WRITE_SIZE for optimal performance */
+    conn->max_write = FUSE_WRITE_SIZE;
+    dfs_log("Set max_write = %u\n", conn->max_write);
+
     dfs_log_conn(conn);
     dfs_log_ctx(fuse_get_context());
 
@@ -896,17 +936,25 @@ int main(int argc, char *argv[])
         g_node_ports[i] = DEFAULT_NODE_PORTS[i];
     }
 
-    /* Add -s option for single-threaded mode to avoid connection issues */
-    char **new_argv = (char **)malloc((argc + 2) * sizeof(char *));
+    /* Add FUSE options for optimization:
+     * -s: single-threaded mode to avoid connection issues
+     * -o big_writes: allow larger write buffers (up to max_write)
+     * -o max_write=131072: set maximum write size to 128KB (FUSE_WRITE_SIZE)
+     *
+     * big_writes is critical for performance - without it, FUSE limits writes to 4KB
+     */
+    char **new_argv = (char **)malloc((argc + 4) * sizeof(char *));
     for (int i = 0; i < argc; i++)
     {
         new_argv[i] = argv[i];
     }
     new_argv[argc] = (char *)"-s";
-    new_argv[argc + 1] = NULL;
-    argc++;
+    new_argv[argc + 1] = (char *)"-o";
+    new_argv[argc + 2] = (char *)"big_writes,max_write=131072";
+    new_argv[argc + 3] = NULL;
+    argc += 3;
 
-    fprintf(stderr, "Starting FUSE main loop (single-threaded)...\n");
+    fprintf(stderr, "Starting FUSE main loop (single-threaded, big_writes enabled, max_write=128KB)...\n");
     int ret = fuse_main(argc, new_argv, &dfs_ops, ctx);
     fprintf(stderr, "FUSE main returned %d\n", ret);
 

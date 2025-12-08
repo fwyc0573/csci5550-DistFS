@@ -18,6 +18,17 @@
 #define NET_BUF_CAP (1 * 1024 * 1024) /* 1 MiB max chunk */
 #define MAX_FILEPATH 256
 
+/* Chunk size configuration for performance optimization
+ * FUSE_WRITE_SIZE: The size of data FUSE passes per write call (with big_writes enabled)
+ * NODE_CHUNK_SIZE: The size stored per node per write = FUSE_WRITE_SIZE / DATA_NODES
+ *
+ * Larger chunk sizes reduce network request count and improve throughput.
+ * Default FUSE is 4096 bytes -> 2048 per node
+ * With big_writes, we use 131072 (128KB) -> 65536 (64KB) per node
+ */
+#define FUSE_WRITE_SIZE 131072 /* 128 KB - requires big_writes FUSE option */
+#define NODE_CHUNK_SIZE 65536  /* 64 KB per node per write (FUSE_WRITE_SIZE / DATA_NODES) */
+
 /* Command types for client-server protocol */
 #define CMD_FETCH 0x01
 #define CMD_STORE 0x02

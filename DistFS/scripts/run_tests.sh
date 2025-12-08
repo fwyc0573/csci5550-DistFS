@@ -296,26 +296,64 @@ check_status() {
 clean_test_data() {
     log_test "清理测试数据"
     
+    # 临时禁用 set -e，确保清理脚本不会因为单个命令失败而退出
+    set +e
+    
     log_info "停止远程 Storage Node 进程..."
-    # 使用 || true 确保即使没有进程也不会失败
-    # 使用 -9 强制终止，避免等待
-    ssh ${SSH_USER}@${VM_B} "pkill -9 -f 'distfs-storage' || true" 2>/dev/null
-    ssh ${SSH_USER}@${VM_C} "pkill -9 -f 'distfs-storage' || true" 2>/dev/null
+    ssh ${SSH_USER}@${VM_B} "pkill -9 -f 'distfs-storage'" 2>/dev/null
+    ssh ${SSH_USER}@${VM_C} "pkill -9 -f 'distfs-storage'" 2>/dev/null
     sleep 1
     
+    log_info "卸载 FUSE 挂载点..."
+    if mount | grep -q "$MOUNT_DIR"; then
+        fusermount -uz "$MOUNT_DIR" 2>/dev/null
+        if [ $? -eq 0 ]; then
+            log_info "FUSE 卸载成功"
+        else
+            log_warn "FUSE 卸载失败，尝试强制卸载..."
+            sudo umount -l "$MOUNT_DIR" 2>/dev/null
+        fi
+    else
+        log_info "FUSE 未挂载，跳过卸载"
+    fi
+    
     log_info "清理本地测试文件..."
-    rm -rf "$LOCAL_DIR"/* "$OUTPUT_DIR"/* 2>/dev/null || true
+    rm -rf "$LOCAL_DIR"/* "$OUTPUT_DIR"/* 2>/dev/null
     
     log_info "清理 MYFS 挂载点文件..."
-    rm -f "$MOUNT_DIR"/*.bin 2>/dev/null || true
+    rm -rf "$MOUNT_DIR"/* 2>/dev/null
     
-    log_info "清理远程节点数据 (使用 find 以处理大量文件)..."
-    # 使用 find -delete 而非 rm -rf * 避免 "Argument list too long" 错误
-    ssh ${SSH_USER}@${VM_B} "find ~/distfs/node0/data/ -type f -delete 2>/dev/null || true"
-    ssh ${SSH_USER}@${VM_B} "find ~/distfs/node1/data/ -type f -delete 2>/dev/null || true"
-    ssh ${SSH_USER}@${VM_C} "find ~/distfs/node2/data/ -type f -delete 2>/dev/null || true"
+    log_info "清理 rootdir 元数据..."
+    rm -rf "$TEST_DIR/rootdir"/* 2>/dev/null
+    
+    log_info "清理远程节点数据..."
+    
+    # Node 0 和 Node 1 在 VM-b - 删除整个目录并重建
+    log_info "清理 Node 0 (VM-b)..."
+    ssh ${SSH_USER}@${VM_B} "rm -rf ~/distfs/node0/data && mkdir -p ~/distfs/node0/data" 2>/dev/null
+    
+    log_info "清理 Node 1 (VM-b)..."
+    ssh ${SSH_USER}@${VM_B} "rm -rf ~/distfs/node1/data && mkdir -p ~/distfs/node1/data" 2>/dev/null
+    
+    # Node 2 在 VM-c - 删除整个目录并重建
+    log_info "清理 Node 2 (VM-c)..."
+    ssh ${SSH_USER}@${VM_C} "rm -rf ~/distfs/node2/data && mkdir -p ~/distfs/node2/data" 2>/dev/null
+    
+    # 验证清理结果
+    log_info "验证清理结果..."
+    local node0_count=$(ssh ${SSH_USER}@${VM_B} "ls ~/distfs/node0/data/ 2>/dev/null | wc -l")
+    local node1_count=$(ssh ${SSH_USER}@${VM_B} "ls ~/distfs/node1/data/ 2>/dev/null | wc -l")
+    local node2_count=$(ssh ${SSH_USER}@${VM_C} "ls ~/distfs/node2/data/ 2>/dev/null | wc -l")
+    
+    echo "  Node 0 剩余分片: ${node0_count:-0}"
+    echo "  Node 1 剩余分片: ${node1_count:-0}"
+    echo "  Node 2 剩余分片: ${node2_count:-0}"
+    
+    # 恢复 set -e
+    set -e
     
     log_info "清理完成!"
+    log_warn "注意: FUSE 已卸载，如需继续测试请重新挂载 FUSE 客户端"
 }
 
 # 主函数
