@@ -28,13 +28,13 @@
 #define RESP_FAIL 0x11
 
 /* Default server configuration
- * For local testing: all nodes on 127.0.0.1
- * For cluster deployment: update to actual node IPs (e.g., 10.0.50.5, 10.0.50.6)
+ * Cluster deployment: VM-b (10.0.52.5) runs node0 & node1, VM-c (10.0.52.6) runs node2 (parity)
  */
 static const char *DEFAULT_NODE_ADDRS[CLUSTER_SIZE] = {
-    "127.0.0.1",
-    "127.0.0.1",
-    "127.0.0.1"};
+    "10.0.52.5", /* Node 0 (data) on VM-b */
+    "10.0.52.5", /* Node 1 (data) on VM-b */
+    "10.0.52.6"  /* Node 2 (parity) on VM-c */
+};
 
 static const int DEFAULT_NODE_PORTS[CLUSTER_SIZE] = {
     9000,
