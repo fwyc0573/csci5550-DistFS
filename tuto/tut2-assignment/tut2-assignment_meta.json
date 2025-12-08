@@ -1,0 +1,1798 @@
+{
+  "table_of_contents": [
+    {
+      "title": "Tutorial 2: VMs and Assignment Hints",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          118.125,
+          196.311767578125
+        ],
+        [
+          840.0350341796875,
+          196.311767578125
+        ],
+        [
+          840.0350341796875,
+          237.041015625
+        ],
+        [
+          118.125,
+          237.041015625
+        ]
+      ]
+    },
+    {
+      "title": "Agenda",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          405.0,
+          39.591766357421875
+        ],
+        [
+          553.044921875,
+          39.591766357421875
+        ],
+        [
+          553.044921875,
+          80.15625
+        ],
+        [
+          405.0,
+          80.15625
+        ]
+      ]
+    },
+    {
+      "title": "VM Management",
+      "heading_level": null,
+      "page_id": 2,
+      "polygon": [
+        [
+          321.5625,
+          39.591766357421875
+        ],
+        [
+          638.4375,
+          39.591766357421875
+        ],
+        [
+          638.4375,
+          79.892578125
+        ],
+        [
+          321.5625,
+          79.892578125
+        ]
+      ]
+    },
+    {
+      "title": "VM Overview",
+      "heading_level": null,
+      "page_id": 3,
+      "polygon": [
+        [
+          352.5,
+          39.591766357421875
+        ],
+        [
+          604.552490234375,
+          39.591766357421875
+        ],
+        [
+          604.552490234375,
+          79.59176635742188
+        ],
+        [
+          352.5,
+          79.59176635742188
+        ]
+      ]
+    },
+    {
+      "title": "Access CSE Network",
+      "heading_level": null,
+      "page_id": 4,
+      "polygon": [
+        [
+          278.6874694824219,
+          39.591766357421875
+        ],
+        [
+          680.9794921875,
+          39.591766357421875
+        ],
+        [
+          680.9794921875,
+          79.59176635742188
+        ],
+        [
+          278.6874694824219,
+          79.59176635742188
+        ]
+      ]
+    },
+    {
+      "title": "Connect to VMs",
+      "heading_level": null,
+      "page_id": 5,
+      "polygon": [
+        [
+          328.125,
+          39.591766357421875
+        ],
+        [
+          630.8805541992188,
+          39.591766357421875
+        ],
+        [
+          630.8805541992188,
+          79.59176635742188
+        ],
+        [
+          328.125,
+          79.59176635742188
+        ]
+      ]
+    },
+    {
+      "title": "Transfer files among VMs",
+      "heading_level": null,
+      "page_id": 6,
+      "polygon": [
+        [
+          236.25,
+          39.591766357421875
+        ],
+        [
+          723.3656005859375,
+          39.591766357421875
+        ],
+        [
+          723.3656005859375,
+          79.59176635742188
+        ],
+        [
+          236.25,
+          79.59176635742188
+        ]
+      ]
+    },
+    {
+      "title": "VM Configurations: hostname",
+      "heading_level": null,
+      "page_id": 7,
+      "polygon": [
+        [
+          193.125,
+          39.591766357421875
+        ],
+        [
+          764.484130859375,
+          39.591766357421875
+        ],
+        [
+          764.484130859375,
+          79.62890625
+        ],
+        [
+          193.125,
+          79.62890625
+        ]
+      ]
+    },
+    {
+      "title": "VM Configurations: hosts",
+      "heading_level": null,
+      "page_id": 8,
+      "polygon": [
+        [
+          234.375,
+          39.591766357421875
+        ],
+        [
+          723.3370971679688,
+          39.591766357421875
+        ],
+        [
+          723.3370971679688,
+          79.59176635742188
+        ],
+        [
+          234.375,
+          79.59176635742188
+        ]
+      ]
+    },
+    {
+      "title": "VM Configurations: ssh keys",
+      "heading_level": null,
+      "page_id": 9,
+      "polygon": [
+        [
+          204.375,
+          39.591766357421875
+        ],
+        [
+          754.3084716796875,
+          39.591766357421875
+        ],
+        [
+          754.3084716796875,
+          79.892578125
+        ],
+        [
+          204.375,
+          79.892578125
+        ]
+      ]
+    },
+    {
+      "title": "VM Configurations: Others",
+      "heading_level": null,
+      "page_id": 10,
+      "polygon": [
+        [
+          223.125,
+          39.591766357421875
+        ],
+        [
+          734.5335693359375,
+          39.591766357421875
+        ],
+        [
+          734.5335693359375,
+          79.62890625
+        ],
+        [
+          223.125,
+          79.62890625
+        ]
+      ]
+    },
+    {
+      "title": "Assignment Hints",
+      "heading_level": null,
+      "page_id": 11,
+      "polygon": [
+        [
+          309.8748779296875,
+          39.591766357421875
+        ],
+        [
+          649.77490234375,
+          39.591766357421875
+        ],
+        [
+          649.77490234375,
+          79.892578125
+        ],
+        [
+          309.8748779296875,
+          79.892578125
+        ]
+      ]
+    },
+    {
+      "title": "Assignment Overview",
+      "heading_level": null,
+      "page_id": 12,
+      "polygon": [
+        [
+          270.0,
+          39.591766357421875
+        ],
+        [
+          690.0,
+          39.591766357421875
+        ],
+        [
+          690.0,
+          79.59176635742188
+        ],
+        [
+          270.0,
+          79.59176635742188
+        ]
+      ]
+    },
+    {
+      "title": "Build connections (1/3)",
+      "heading_level": null,
+      "page_id": 13,
+      "polygon": [
+        [
+          259.9374694824219,
+          39.591766357421875
+        ],
+        [
+          699.5294799804688,
+          39.591766357421875
+        ],
+        [
+          699.5294799804688,
+          80.419921875
+        ],
+        [
+          259.9374694824219,
+          80.419921875
+        ]
+      ]
+    },
+    {
+      "title": "Build connections (2/3)",
+      "heading_level": null,
+      "page_id": 14,
+      "polygon": [
+        [
+          259.9374694824219,
+          39.591766357421875
+        ],
+        [
+          699.5294799804688,
+          39.591766357421875
+        ],
+        [
+          699.5294799804688,
+          80.947265625
+        ],
+        [
+          259.9374694824219,
+          80.947265625
+        ]
+      ]
+    },
+    {
+      "title": "Build connections (3/3)",
+      "heading_level": null,
+      "page_id": 15,
+      "polygon": [
+        [
+          259.9374694824219,
+          39.591766357421875
+        ],
+        [
+          699.7575073242188,
+          39.591766357421875
+        ],
+        [
+          699.7575073242188,
+          80.15625
+        ],
+        [
+          259.9374694824219,
+          80.15625
+        ]
+      ]
+    },
+    {
+      "title": "Writing files (1/3)",
+      "heading_level": null,
+      "page_id": 16,
+      "polygon": [
+        [
+          316.875,
+          39.591766357421875
+        ],
+        [
+          641.0890502929688,
+          39.591766357421875
+        ],
+        [
+          641.0890502929688,
+          80.947265625
+        ],
+        [
+          316.875,
+          80.947265625
+        ]
+      ]
+    },
+    {
+      "title": "Writing files (2/3)",
+      "heading_level": null,
+      "page_id": 17,
+      "polygon": [
+        [
+          315.9375,
+          39.591766357421875
+        ],
+        [
+          641.0890502929688,
+          39.591766357421875
+        ],
+        [
+          641.0890502929688,
+          81.474609375
+        ],
+        [
+          315.9375,
+          81.474609375
+        ]
+      ]
+    },
+    {
+      "title": "\u00d8 Notes",
+      "heading_level": null,
+      "page_id": 17,
+      "polygon": [
+        [
+          53.90625,
+          117.48251342773438
+        ],
+        [
+          155.45797729492188,
+          117.48251342773438
+        ],
+        [
+          155.45797729492188,
+          145.82269287109375
+        ],
+        [
+          53.90625,
+          145.82269287109375
+        ]
+      ]
+    },
+    {
+      "title": "Writing files (3/3)",
+      "heading_level": null,
+      "page_id": 18,
+      "polygon": [
+        [
+          316.875,
+          39.591766357421875
+        ],
+        [
+          641.0890502929688,
+          39.591766357421875
+        ],
+        [
+          641.0890502929688,
+          80.947265625
+        ],
+        [
+          316.875,
+          80.947265625
+        ]
+      ]
+    },
+    {
+      "title": "Reading files (1/4)",
+      "heading_level": null,
+      "page_id": 19,
+      "polygon": [
+        [
+          308.6874694824219,
+          39.591766357421875
+        ],
+        [
+          650.8555297851562,
+          39.591766357421875
+        ],
+        [
+          650.8555297851562,
+          80.947265625
+        ],
+        [
+          308.6874694824219,
+          80.947265625
+        ]
+      ]
+    },
+    {
+      "title": "Reading files (2/4)",
+      "heading_level": null,
+      "page_id": 20,
+      "polygon": [
+        [
+          308.6874694824219,
+          291.5917663574219
+        ],
+        [
+          651.0314331054688,
+          291.5917663574219
+        ],
+        [
+          651.0314331054688,
+          334.8984375
+        ],
+        [
+          308.6874694824219,
+          334.8984375
+        ]
+      ]
+    },
+    {
+      "title": "Reading files (3/4)",
+      "heading_level": null,
+      "page_id": 21,
+      "polygon": [
+        [
+          308.6874694824219,
+          39.591766357421875
+        ],
+        [
+          651.0314331054688,
+          39.591766357421875
+        ],
+        [
+          651.0314331054688,
+          79.892578125
+        ],
+        [
+          308.6874694824219,
+          79.892578125
+        ]
+      ]
+    },
+    {
+      "title": "Reading files (4/4)",
+      "heading_level": null,
+      "page_id": 22,
+      "polygon": [
+        [
+          307.5,
+          39.591766357421875
+        ],
+        [
+          651.0314331054688,
+          39.591766357421875
+        ],
+        [
+          651.0314331054688,
+          80.419921875
+        ],
+        [
+          307.5,
+          80.419921875
+        ]
+      ]
+    },
+    {
+      "title": "Test Performance",
+      "heading_level": null,
+      "page_id": 23,
+      "polygon": [
+        [
+          309.375,
+          39.591766357421875
+        ],
+        [
+          648.875,
+          39.591766357421875
+        ],
+        [
+          648.875,
+          79.59176635742188
+        ],
+        [
+          309.375,
+          79.59176635742188
+        ]
+      ]
+    },
+    {
+      "title": "Optimizations (Optional)",
+      "heading_level": null,
+      "page_id": 24,
+      "polygon": [
+        [
+          247.62490844726562,
+          39.591766357421875
+        ],
+        [
+          712.0730590820312,
+          39.591766357421875
+        ],
+        [
+          712.0730590820312,
+          80.419921875
+        ],
+        [
+          247.62490844726562,
+          80.419921875
+        ]
+      ]
+    },
+    {
+      "title": "Install Packages on Offline Machines",
+      "heading_level": null,
+      "page_id": 25,
+      "polygon": [
+        [
+          128.68751525878906,
+          33.591766357421875
+        ],
+        [
+          830.9574584960938,
+          33.591766357421875
+        ],
+        [
+          830.9574584960938,
+          73.59176635742188
+        ],
+        [
+          128.68751525878906,
+          73.59176635742188
+        ]
+      ]
+    },
+    {
+      "title": "Notes of Marking Scheme",
+      "heading_level": null,
+      "page_id": 26,
+      "polygon": [
+        [
+          235.37501525878906,
+          39.591766357421875
+        ],
+        [
+          724.2470092773438,
+          39.591766357421875
+        ],
+        [
+          724.2470092773438,
+          79.62890625
+        ],
+        [
+          235.37501525878906,
+          79.62890625
+        ]
+      ]
+    },
+    {
+      "title": "Demo, Q & A",
+      "heading_level": null,
+      "page_id": 27,
+      "polygon": [
+        [
+          356.25,
+          39.591766357421875
+        ],
+        [
+          602.0650634765625,
+          39.591766357421875
+        ],
+        [
+          602.0650634765625,
+          79.59176635742188
+        ],
+        [
+          356.25,
+          79.59176635742188
+        ]
+      ]
+    }
+  ],
+  "page_stats": [
+    {
+      "page_id": 0,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          14
+        ],
+        [
+          "Line",
+          6
+        ],
+        [
+          "Text",
+          3
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 1,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          15
+        ],
+        [
+          "Line",
+          5
+        ],
+        [
+          "ListItem",
+          3
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 2,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          41
+        ],
+        [
+          "Line",
+          11
+        ],
+        [
+          "ListItem",
+          9
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 3,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          49
+        ],
+        [
+          "Line",
+          16
+        ],
+        [
+          "ListItem",
+          5
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 4,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          41
+        ],
+        [
+          "Line",
+          11
+        ],
+        [
+          "ListItem",
+          9
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 5,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          90
+        ],
+        [
+          "Line",
+          24
+        ],
+        [
+          "ListItem",
+          11
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 6,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          81
+        ],
+        [
+          "Line",
+          14
+        ],
+        [
+          "ListItem",
+          12
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 7,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          57
+        ],
+        [
+          "Line",
+          13
+        ],
+        [
+          "ListItem",
+          11
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 8,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          49
+        ],
+        [
+          "Line",
+          9
+        ],
+        [
+          "ListItem",
+          7
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 9,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          53
+        ],
+        [
+          "Line",
+          13
+        ],
+        [
+          "ListItem",
+          11
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 10,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          48
+        ],
+        [
+          "Line",
+          8
+        ],
+        [
+          "ListItem",
+          6
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 11,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          27
+        ],
+        [
+          "Line",
+          8
+        ],
+        [
+          "ListItem",
+          6
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 12,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          69
+        ],
+        [
+          "Line",
+          21
+        ],
+        [
+          "ListItem",
+          9
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "Picture",
+          1
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 13,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          56
+        ],
+        [
+          "Line",
+          13
+        ],
+        [
+          "ListItem",
+          8
+        ],
+        [
+          "ListGroup",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "Code",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 14,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          31
+        ],
+        [
+          "Line",
+          14
+        ],
+        [
+          "ListItem",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "Code",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 15,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          54
+        ],
+        [
+          "Line",
+          17
+        ],
+        [
+          "ListItem",
+          4
+        ],
+        [
+          "ListGroup",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "Code",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 16,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          49
+        ],
+        [
+          "Line",
+          16
+        ],
+        [
+          "ListItem",
+          7
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 17,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          43
+        ],
+        [
+          "Line",
+          16
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "ListItem",
+          2
+        ],
+        [
+          "Text",
+          2
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 18,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          51
+        ],
+        [
+          "Line",
+          17
+        ],
+        [
+          "ListItem",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "Code",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 19,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          57
+        ],
+        [
+          "Line",
+          17
+        ],
+        [
+          "ListItem",
+          8
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 20,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          35
+        ],
+        [
+          "Line",
+          8
+        ],
+        [
+          "ListItem",
+          6
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 21,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          49
+        ],
+        [
+          "Line",
+          12
+        ],
+        [
+          "ListItem",
+          7
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "Code",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 22,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          55
+        ],
+        [
+          "Line",
+          20
+        ],
+        [
+          "ListItem",
+          5
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "Code",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 23,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          67
+        ],
+        [
+          "Line",
+          16
+        ],
+        [
+          "ListItem",
+          7
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "Code",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 24,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          27
+        ],
+        [
+          "Line",
+          8
+        ],
+        [
+          "ListItem",
+          6
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 25,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          81
+        ],
+        [
+          "Line",
+          15
+        ],
+        [
+          "ListItem",
+          13
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 26,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          49
+        ],
+        [
+          "Line",
+          18
+        ],
+        [
+          "ListItem",
+          6
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Text",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 27,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          11
+        ],
+        [
+          "Line",
+          4
+        ],
+        [
+          "ListItem",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    }
+  ],
+  "debug_data_path": "debug_data/tut2-assignment"
+}
