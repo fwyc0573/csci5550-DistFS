@@ -24,9 +24,8 @@ env/
 .env
 
 
-tests/
-# 原始论文和示例中的PDF文件
-# 如果您不想在git中跟踪这些PDF文件，请取消下面两行的注释
+# tests/
+
 examples/*.pdf
 raw_papers/*.pdf
 
